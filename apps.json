@@ -1,0 +1,5 @@
+[
+  { "repo": "cartella-salute", "nome": "Cartella Salute", "icona": "🩺", "descr": "Visite, referti e allegati medici", "sync": true },
+  { "repo": "pressione-tracker", "nome": "Pressione Tracker", "icona": "❤️", "descr": "Misure di pressione e battiti", "sync": true },
+  { "repo": "bollette-villetta", "nome": "Bollette Villetta", "icona": "💡", "descr": "Bollette, letture e impianto di casa", "sync": false }
+]

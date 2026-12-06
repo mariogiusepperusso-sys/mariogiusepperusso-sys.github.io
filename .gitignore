@@ -1,0 +1,6 @@
+*.json
+!apps.json
+*.pdf
+*.jpg
+*.jpeg
+*.csv

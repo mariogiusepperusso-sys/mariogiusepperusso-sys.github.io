@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le mie app</title>
+<meta name="theme-color" content="#1f3a5f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icona-192.png">
+<link rel="apple-touch-icon" href="icona-192.png">
+<script src="config.js"></script>
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--ink:#1c2430;--mu:#5d6b7c;--line:#dfe4ea;--pri:#1f3a5f;--acc:#2f7de1;--ok:#1d8a4f;--err:#c62828;--warn:#e08a00;--yel:#e6c200}
+@media (prefers-color-scheme:dark){:root{--bg:#11161d;--card:#1a212b;--ink:#e6ebf1;--mu:#93a1b2;--line:#2b3440;--pri:#9cc3ff;--acc:#5aa0ff}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+@media (max-width:600px){header{position:static}}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand h1{font-size:18px;margin:0}
+.ver{font-size:12px;color:var(--mu)}
+.logo{width:38px;height:38px}
+.logo .tile{animation:pulse 3.2s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.logo .t2{animation-delay:.8s}.logo .t3{animation-delay:1.6s}.logo .t4{animation-delay:2.4s}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.72);opacity:.55}}
+@media (prefers-reduced-motion:reduce){.logo .tile{animation:none}}
+.drive{min-width:230px;flex:1 1 260px;max-width:420px}
+.drive .lab{display:flex;justify-content:space-between;font-size:13px;gap:8px}
+.drive .lab b{font-variant-numeric:tabular-nums}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.bar>i{display:block;height:100%;width:0;border-radius:6px;transition:width .5s}
+.drive small{color:var(--mu);font-size:12px}
+main{max-width:980px;margin:0 auto;padding:16px}
+.btn{border:0;border-radius:8px;padding:9px 14px;font:inherit;font-weight:600;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.sec{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.next{background:#fff8e1;border:1px solid #f0d27a;color:#4a3b00;border-radius:10px;padding:10px 14px;margin-bottom:14px}
+@media (prefers-color-scheme:dark){.next{background:#2d2610;border-color:#6b5a1c;color:#f3e3a6}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.app .top{display:flex;gap:10px;align-items:center}
+.app .ic{font-size:30px;width:44px;height:44px;display:grid;place-items:center;background:var(--bg);border-radius:10px}
+.app h2{font-size:16px;margin:0}
+.app p{margin:0;color:var(--mu);font-size:13px}
+.app .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.tag{font-size:11px;padding:2px 7px;border-radius:10px;background:var(--bg);color:var(--mu);border:1px solid var(--line)}
+.tag.sync{color:var(--ok);border-color:var(--ok)}
+.st{font-size:12px;color:var(--mu);min-height:16px}
+.st.ok{color:var(--ok)}.st.err{color:var(--err)}
+section.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:16px}
+section.box h3{margin:0 0 8px;font-size:15px}
+.prog{display:none;margin-top:10px}
+.prog.on{display:block}
+.prog .bar>i{background:var(--acc)}
+.esito{font-weight:700;margin-top:6px}
+.esito.ok{color:var(--ok)}.esito.err{color:var(--err)}
+ol{margin:6px 0 0;padding-left:20px}
+.mu{color:var(--mu);font-size:13px}
+input.link{width:100%;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
+iframe.nascosto{position:fixed;left:-5000px;top:0;width:420px;height:700px;border:0;visibility:hidden}
+footer{max-width:980px;margin:0 auto;padding:6px 16px 30px;color:var(--mu);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+      <rect class="tile" x="3" y="3" width="15" height="15" rx="4" fill="#2f7de1"/>
+      <rect class="tile t2" x="22" y="3" width="15" height="15" rx="4" fill="#1d8a4f"/>
+      <rect class="tile t4" x="3" y="22" width="15" height="15" rx="4" fill="#e08a00"/>
+      <rect class="tile t3" x="22" y="22" width="15" height="15" rx="4" fill="#8e44ad"/>
+    </svg>
+    <div><h1>Le mie app</h1><div class="ver">Menu v<span id="ver"></span> · <span id="statoG">non collegato a Google</span></div></div>
+  </div>
+  <div class="drive" id="drive" title="Spazio del tuo account Google (Drive + Gmail + Foto)">
+    <div class="lab"><span>Spazio Google Drive</span><b id="dNum">— / — GB</b></div>
+    <div class="bar"><i id="dBar"></i></div>
+    <small id="dDet">Accedi a Google per vedere lo spazio libero.</small>
+  </div>
+  <button class="btn" id="bAccedi" type="button">Accedi a Google</button>
+</header>
+
+<main>
+  <div class="next" id="next"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <section class="box">
+    <h3>Sincronizza tutte le app collegate a un artefatto</h3>
+    <p class="mu" style="margin:0">Il passaggio dei dati parte dall'artefatto (solo lui vede claude.ai). Ordine giusto:</p>
+    <ol class="mu">
+      <li>in ogni artefatto con il bollino «sync» premi <b>Sincronizza con l'app GitHub › Sincronizza ora</b> (pulsante «Artefatto» nella sua scheda);</li>
+      <li>poi qui premi <b>Sincronizza tutte</b>: ogni app riceve i pacchetti dell'artefatto e aggiorna il suo file su Drive.</li>
+    </ol>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn" id="bSync" type="button" disabled>Sincronizza tutte</button>
+      <button class="btn sec" id="bExp" type="button">Esporta elenco (Excel/CSV)</button>
+    </div>
+    <div class="prog" id="prog">
+      <div class="lab mu" style="display:flex;justify-content:space-between"><span id="pTxt">—</span><span id="pTime">00:00</span></div>
+      <div class="bar"><i id="pBar"></i></div>
+      <div class="esito" id="pEsito"></div>
+    </div>
+  </section>
+</main>
+<footer>I dati delle app restano nel tuo Google Drive e su questo dispositivo. Questo menu legge solo lo spazio occupato e il suo file di impostazioni privato («Menu app (privato)/menu-config.json»).</footer>
+
+<script>
+(() => {
+'use strict';
+const VER = '1.0.0';
+const UTENTE = location.hostname.endsWith('.github.io') ? location.hostname.split('.')[0] : 'mariogiusepperusso-sys';
+const SCOPE = 'https://www.googleapis.com/auth/drive';
+const DRIVE = 'https://www.googleapis.com/drive/v3';
+const CART = 'Menu app (privato)', FILECFG = 'menu-config.json';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const LS = { get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+             set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+$('#ver').textContent = VER;
+
+/* ---------- stato ---------- */
+let APPS = [];                                   // elenco unito (apps.json + repository con Pages)
+let CFG = LS.get('menu.cfg', { artefatti: {} }); // collegamenti agli artefatti (privati: Drive + questo dispositivo)
+const ESITI = {};                                // esito sync per repo
+let cfgFileId = LS.get('menu.cfgId', null);
+
+/* ---------- Google: stesso accesso delle app (stessa origine, stesso token) ---------- */
+const G = { token: null, exp: 0 };
+(() => { const t = LS.get('cs.tok', null); if (t && t.exp > Date.now() + 60000) { G.token = t.t; G.exp = t.exp; } })();
+const clientId = () => (LS.get('cs.clientId', '') || (window.CS_CONFIG && CS_CONFIG.googleClientId) || '').trim();
+const connesso = () => !!G.token && G.exp > Date.now() + 30000;
+let pGis = null;
+function caricaGis() {
+  return pGis || (pGis = new Promise((res, rej) => {
+    if (window.google && google.accounts && google.accounts.oauth2) return res();
+    const s = document.createElement('script'); s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
+    s.onload = res; s.onerror = () => { pGis = null; rej(new Error('accesso Google non raggiungibile: controlla la connessione')); };
+    document.head.appendChild(s);
+  }));
+}
+async function accedi() {
+  if (!clientId()) { alert('Manca l\'ID client Google in config.js.'); return false; }
+  await caricaGis();
+  return new Promise(res => {
+    const c = google.accounts.oauth2.initTokenClient({
+      client_id: clientId(), scope: SCOPE, prompt: '',
+      callback: r => {
+        if (r && r.access_token) { G.token = r.access_token; G.exp = Date.now() + (Number(r.expires_in) || 3600) * 1000; LS.set('cs.tok', { t: G.token, exp: G.exp }); dopoAccesso(); res(true); }
+        else { mostraErr('Accesso Google non riuscito: ' + ((r && (r.error_description || r.error)) || 'motivo sconosciuto')); res(false); }
+      },
+      error_callback: e => { mostraErr('Accesso Google annullato: ' + ((e && (e.message || e.type)) || 'finestra chiusa')); res(false); }
+    });
+    c.requestAccessToken();
+  });
+}
+async function gfetch(url, opt) {
+  if (!connesso()) throw new Error('accesso Google scaduto: premi «Accedi a Google»');
+  const r = await fetch(url, Object.assign({}, opt, { headers: Object.assign({ Authorization: 'Bearer ' + G.token }, (opt && opt.headers) || {}) }));
+  if (r.status === 401) { G.token = null; G.exp = 0; aggiornaUI(); throw new Error('accesso Google scaduto: premi «Accedi a Google»'); }
+  if (!r.ok) { let t = ''; try { t = (await r.json()).error.message; } catch (e) {} throw new Error('Drive ' + r.status + (t ? ': ' + t : '')); }
+  return r;
+}
+
+/* ---------- spazio Drive ---------- */
+const GB = n => (n / 1073741824);
+async function leggiSpazio() {
+  if (!connesso()) return;
+  try {
+    const a = (await (await gfetch(DRIVE + '/about?fields=storageQuota')).json()).storageQuota;
+    const lim = Number(a.limit) || 0, uso = Number(a.usage) || 0, drv = Number(a.usageInDrive) || 0, cest = Number(a.usageInDriveTrash) || 0;
+    LS.set('menu.quota', { lim, uso, drv, cest, t: Date.now() });
+    disegnaSpazio();
+  } catch (e) { $('#dDet').textContent = 'Spazio non letto: ' + e.message; }
+}
+function disegnaSpazio() {
+  const q = LS.get('menu.quota', null); if (!q) return;
+  if (!q.lim) { $('#dNum').textContent = GB(q.uso).toFixed(1) + ' GB usati (spazio illimitato)'; return; }
+  const p = q.uso / q.lim * 100, b = $('#dBar');
+  b.style.width = Math.min(100, p).toFixed(1) + '%';
+  b.style.background = p >= 80 ? 'var(--err)' : p >= 60 ? 'var(--warn)' : 'var(--yel)';
+  $('#dNum').textContent = GB(q.uso).toFixed(1) + ' / ' + GB(q.lim).toFixed(1) + ' GB (' + p.toFixed(0) + '%)';
+  $('#dDet').textContent = 'Liberi ' + GB(q.lim - q.uso).toFixed(2) + ' GB · Drive ' + GB(q.drv).toFixed(2) + ' GB (cestino ' + GB(q.cest).toFixed(2) + ') · Gmail+Foto ' + GB(Math.max(0, q.uso - q.drv)).toFixed(2) + ' GB · letto alle ' + new Date(q.t).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' });
+}
+
+/* ---------- impostazioni private su Drive (collegamenti agli artefatti) ---------- */
+async function cercaUno(q) { const j = await (await gfetch(DRIVE + '/files?fields=files(id)&spaces=drive&q=' + encodeURIComponent(q))).json(); return j.files && j.files[0] ? j.files[0].id : null; }
+async function leggiCfgDrive() {
+  if (!connesso()) return;
+  try {
+    if (!cfgFileId) {
+      const cart = await cercaUno(`name = '${CART}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+      if (cart) cfgFileId = await cercaUno(`name = '${FILECFG}' and '${cart}' in parents and trashed = false`);
+    }
+    if (!cfgFileId) { if (Object.keys(CFG.artefatti).length) await salvaCfgDrive(); return; }
+    LS.set('menu.cfgId', cfgFileId);
+    const rem = await (await gfetch(DRIVE + '/files/' + cfgFileId + '?alt=media')).json();
+    // unione: vince il collegamento più recente per ogni app
+    const loc = CFG.artefatti, out = Object.assign({}, rem.artefatti || {});
+    let cambiato = false;
+    for (const k in loc) { if (!out[k] || (loc[k].t || 0) > (out[k].t || 0)) { out[k] = loc[k]; cambiato = true; } }
+    CFG = { artefatti: out }; LS.set('menu.cfg', CFG); disegnaApp();
+    if (cambiato) await salvaCfgDrive();
+  } catch (e) { cfgFileId = null; LS.set('menu.cfgId', null); console.warn('config Drive', e); }
+}
+async function salvaCfgDrive() {
+  LS.set('menu.cfg', CFG);
+  if (!connesso()) return;
+  const corpo = JSON.stringify({ schema: 'menu-app/1', aggiornato: new Date().toISOString(), artefatti: CFG.artefatti });
+  if (cfgFileId) { await gfetch('https://www.googleapis.com/upload/drive/v3/files/' + cfgFileId + '?uploadType=media', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: corpo }); return; }
+  let cart = await cercaUno(`name = '${CART}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+  if (!cart) cart = (await (await gfetch(DRIVE + '/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: CART, mimeType: 'application/vnd.google-apps.folder' }) })).json()).id;
+  const bd = 'menu' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  const meta = JSON.stringify({ name: FILECFG, parents: [cart], mimeType: 'application/json' });
+  const body = new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${corpo}\r\n--${bd}--`]);
+  cfgFileId = (await (await gfetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', { method: 'POST', headers: { 'Content-Type': 'multipart/related; boundary=' + bd }, body })).json()).id;
+  LS.set('menu.cfgId', cfgFileId);
+}
+// collegamenti passati nel link (#collegamenti=...): il frammento non arriva mai al server
+function importaDaLink() {
+  const m = location.hash.match(/collegamenti=([A-Za-z0-9_\-]+)/); if (!m) return;
+  try {
+    const b = m[1].replace(/-/g, '+').replace(/_/g, '/');
+    const j = JSON.parse(decodeURIComponent(escape(atob(b))));
+    const t = Date.now();
+    for (const k in j) if (/^https:\/\/claude\.ai\//.test(j[k])) CFG.artefatti[k] = { url: j[k], t };
+    LS.set('menu.cfg', CFG);
+    history.replaceState(null, '', location.pathname);
+    avviso('Collegamenti agli artefatti importati: ' + Object.keys(j).length + '.');
+  } catch (e) { mostraErr('Link di importazione non leggibile.'); }
+}
+
+/* ---------- elenco app ---------- */
+async function caricaApp() {
+  let base = [];
+  try { base = await (await fetch('apps.json', { cache: 'no-cache' })).json(); } catch (e) { mostraErr('apps.json non letto: ' + e.message); }
+  const noti = new Set(base.map(a => a.repo));
+  // scoperta automatica: ogni repository con GitHub Pages compare da solo
+  try {
+    const r = await fetch('https://api.github.com/users/' + UTENTE + '/repos?per_page=100&sort=pushed');
+    if (r.ok) {
+      const lista = await r.json();
+      LS.set('menu.repos', lista.filter(x => x.has_pages).map(x => ({ repo: x.name, descr: x.description || '' })));
+    }
+  } catch (e) { /* senza rete: uso l'ultimo elenco salvato */ }
+  for (const x of LS.get('menu.repos', [])) {
+    if (noti.has(x.repo) || x.repo.toLowerCase() === (UTENTE + '.github.io').toLowerCase()) continue;
+    base.push({ repo: x.repo, nome: x.repo.replace(/-/g, ' ').replace(/\b\w/g, c => c.toUpperCase()), icona: '📦', descr: x.descr || 'Nuova app (aggiungila ad apps.json per nome e icona)', sync: false });
+  }
+  APPS = base; disegnaApp();
+}
+function disegnaApp() {
+  $('#grid').innerHTML = APPS.map(a => {
+    const art = CFG.artefatti[a.repo] && CFG.artefatti[a.repo].url;
+    const e = ESITI[a.repo];
+    return `<div class="app" data-repo="${esc(a.repo)}">
+      <div class="top"><div class="ic">${esc(a.icona || '📦')}</div><div><h2>${esc(a.nome)}</h2>
+        <div style="display:flex;gap:4px;margin-top:3px">${a.sync ? '<span class="tag sync">sync con artefatto</span>' : ''}${art ? '<span class="tag">artefatto</span>' : ''}</div></div></div>
+      <p>${esc(a.descr || '')}</p>
+      <div class="st ${e ? e.k : ''}">${e ? esc(e.t) : ''}</div>
+      <div class="row">
+        <a class="btn sm" href="/${encodeURIComponent(a.repo)}/">Apri app</a>
+        ${art ? `<a class="btn sm sec" href="${esc(art)}" target="_blank" rel="noopener">Artefatto</a>` : ''}
+        <button class="btn sm sec" type="button" data-link="${esc(a.repo)}" title="Imposta il collegamento all'artefatto claude.ai">${art ? '✎' : '+ artefatto'}</button>
+      </div></div>`;
+  }).join('');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-link]'); if (!b) return;
+  const k = b.dataset.link, att = (CFG.artefatti[k] && CFG.artefatti[k].url) || '';
+  const v = prompt('Indirizzo dell\'artefatto su claude.ai (vuoto = rimuovi):', att);
+  if (v == null) return;
+  const u = v.trim();
+  if (u && !/^https:\/\/claude\.ai\//.test(u)) { alert('L\'indirizzo deve iniziare con https://claude.ai/'); return; }
+  if (u) CFG.artefatti[k] = { url: u, t: Date.now() }; else delete CFG.artefatti[k];
+  disegnaApp();
+  try { await salvaCfgDrive(); } catch (er) { mostraErr('Collegamento salvato solo su questo dispositivo: ' + er.message); }
+});
+
+/* ---------- sincronizza tutte ---------- */
+let cron = null;
+function apriInVista(repo) {
+  return new Promise((res, rej) => {
+    const f = document.createElement('iframe');
+    f.className = 'nascosto'; f.src = '/' + repo + '/?da-menu=1';
+    const t0 = Date.now();
+    const pronto = () => { try { const w = f.contentWindow; return w && w.CS && w.CS._stato && w.CS._stato().caricato ? w : null; } catch (e) { return null; } };
+    const giro = () => {
+      const w = pronto(); if (w) return res({ f, w });
+      if (Date.now() - t0 > 90000) { f.remove(); return rej(new Error('l\'app non si è avviata entro 90 secondi')); }
+      setTimeout(giro, 400);
+    };
+    f.onerror = () => { f.remove(); rej(new Error('pagina dell\'app non raggiungibile')); };
+    document.body.appendChild(f); giro();
+  });
+}
+async function sincronizzaTutte() {
+  const lista = APPS.filter(a => a.sync);
+  if (!lista.length) { avviso('Nessuna app con sincronizzazione verso un artefatto.'); return; }
+  if (!connesso() && !(await accedi())) return;
+  const bS = $('#bSync'); bS.disabled = true;
+  const P = $('#prog'); P.classList.add('on'); $('#pEsito').textContent = ''; $('#pEsito').className = 'esito';
+  const t0 = Date.now(); clearInterval(cron);
+  cron = setInterval(() => { const s = Math.floor((Date.now() - t0) / 1000); $('#pTime').textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }, 500);
+  let ok = 0; const errori = [];
+  for (let i = 0; i < lista.length; i++) {
+    const a = lista[i];
+    $('#pTxt').textContent = `(${i + 1}/${lista.length}) ${a.nome}: avvio l'app e sincronizzo…`;
+    $('#pBar').style.width = (i / lista.length * 100) + '%';
+    ESITI[a.repo] = { k: '', t: 'sincronizzazione in corso…' }; disegnaApp();
+    let fr = null;
+    try {
+      fr = await apriInVista(a.repo);
+      const esito = await fr.w.CS.sincronizza(true);
+      const st = fr.w.CS._stato();
+      if (!esito) {
+        let m = ''; try { const p = fr.f.contentDocument.querySelector('#sync'); m = p ? p.title : ''; } catch (e) {}
+        throw new Error(m.replace(/^Ultimo errore:\s*/, '') || 'sincronizzazione non riuscita');
+      }
+      const sc = st.scambio || {};
+      const dall = sc.ricevuto && sc.ricevuto > t0 ? `ricevuti ${sc.n} aggiornamenti dall'artefatto` : 'nessun pacchetto nuovo dall\'artefatto';
+      ESITI[a.repo] = { k: 'ok', t: `OK alle ${new Date().toLocaleTimeString('it-IT')} · ${Object.keys(st.docs || {}).length} documenti · ${dall}` + (sc.errore ? ` · avviso scambio: ${sc.errore}` : '') };
+      ok++;
+    } catch (e) {
+      ESITI[a.repo] = { k: 'err', t: 'ERRORE: ' + (e.message || e) }; errori.push(a.nome + ': ' + (e.message || e));
+    } finally { if (fr) fr.f.remove(); disegnaApp(); }
+  }
+  clearInterval(cron);
+  $('#pBar').style.width = '100%';
+  $('#pTxt').textContent = 'Completato';
+  const E = $('#pEsito');
+  if (errori.length) { E.className = 'esito err'; E.textContent = `ERRORE su ${errori.length} di ${lista.length}: ` + errori.join(' | '); }
+  else { E.className = 'esito ok'; E.textContent = `OK: ${ok} di ${lista.length} app sincronizzate.`; }
+  bS.disabled = false;
+  leggiSpazio();
+}
+
+/* ---------- esporta (CSV con ; e BOM: si apre in Excel) ---------- */
+function esporta() {
+  const righe = [['App', 'Indirizzo', 'Sync con artefatto', 'Artefatto', 'Ultimo esito']];
+  for (const a of APPS) righe.push([a.nome, location.origin + '/' + a.repo + '/', a.sync ? 'sì' : 'no', (CFG.artefatti[a.repo] && CFG.artefatti[a.repo].url) || '', (ESITI[a.repo] && ESITI[a.repo].t) || '']);
+  const q = v => '"' + String(v).replace(/"/g, '""') + '"';
+  const csv = '﻿' + righe.map(r => r.map(q).join(';')).join('\r\n');
+  const d = new Date(), p = n => String(n).padStart(2, '0');
+  const nome = `MenuApp_Elenco_${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}.csv`;
+  const u = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+  const l = document.createElement('a'); l.href = u; l.download = nome; document.body.appendChild(l); l.click(); l.remove();
+  setTimeout(() => URL.revokeObjectURL(u), 2000);
+}
+
+/* ---------- interfaccia ---------- */
+function avviso(t) { const n = $('#next'); n.style.display = ''; n.dataset.fisso = '1'; n.innerHTML = esc(t); }
+function mostraErr(t) { const n = $('#next'); n.style.display = ''; n.innerHTML = '<b>ERRORE:</b> ' + esc(t); }
+function aggiornaUI() {
+  const on = connesso();
+  $('#bAccedi').textContent = on ? 'Aggiorna spazio' : 'Accedi a Google';
+  $('#bSync').disabled = !on;
+  $('#statoG').textContent = on ? 'collegato a Google (fino alle ' + new Date(G.exp).toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit' }) + ')' : 'non collegato a Google';
+  const n = $('#next');
+  if (!on) { n.style.display = ''; n.innerHTML = '<b>PROSSIMO PASSO:</b> premi <b>Accedi a Google</b> in alto: vedrai lo spazio libero e potrai sincronizzare le app.'; }
+  else if (!n.innerHTML.startsWith('<b>ERRORE') && !n.dataset.fisso) n.style.display = 'none';
+}
+function dopoAccesso() { aggiornaUI(); leggiSpazio(); leggiCfgDrive(); }
+$('#bAccedi').addEventListener('click', () => connesso() ? leggiSpazio() : accedi());
+$('#bSync').addEventListener('click', sincronizzaTutte);
+$('#bExp').addEventListener('click', esporta);
+setInterval(() => { if (connesso() && document.visibilityState === 'visible') leggiSpazio(); aggiornaUI(); }, 600000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { const t = LS.get('cs.tok', null); if (t && t.exp > G.exp) { G.token = t.t; G.exp = t.exp; } aggiornaUI(); } });
+
+importaDaLink();
+disegnaSpazio(); aggiornaUI(); caricaApp();
+if (connesso()) { leggiSpazio(); leggiCfgDrive(); }
+caricaGis().catch(() => null);
+})();
+</script>
+</body>
+</html>
